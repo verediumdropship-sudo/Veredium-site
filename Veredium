@@ -1,0 +1,213 @@
+// Veredium Landing Page - Single-file React component
+// Tailwind CSS classes are used for styling (no external CSS imports required here).
+// Replace /assets/veredium-logo.png with your real logo path.
+// Replace BUY_LINK with your actual checkout URL (Gumroad / Hotmart / Shopify).
+
+const BUY_LINK = 'https://gumroad.com/l/your-course-link';
+const LOGO_SRC = '/assets/veredium-logo.png';
+
+export default function VerediumLanding() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-slate-900 antialiased">
+      {/* Header */}
+      <header className="bg-white/60 backdrop-blur sticky top-0 z-30 shadow-sm">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <img src={LOGO_SRC} alt="Veredium" className="w-12 h-12 object-contain rounded-md shadow" />
+            <div>
+              <h1 className="text-lg font-semibold tracking-tight">VEREDIUM</h1>
+              <p className="text-xs text-slate-500">Dropshipping Mastery — Humanized Curriculum</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex gap-6 items-center text-sm">
+            <a href="#course" className="hover:text-slate-700">Course</a>
+            <a href="#modules" className="hover:text-slate-700">Modules</a>
+            <a href="#pricing" className="hover:text-slate-700">Pricing</a>
+            <a href="#faq" className="hover:text-slate-700">FAQ</a>
+            <a href={BUY_LINK} target="_blank" rel="noreferrer" className="px-4 py-2 bg-amber-500 text-white rounded-md shadow hover:bg-amber-600">Buy ($49 USD)</a>
+          </nav>
+
+          <div className="md:hidden">
+            <a href={BUY_LINK} target="_blank" rel="noreferrer" className="px-3 py-2 bg-amber-500 text-white rounded-md text-sm">Buy</a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-6 py-16 flex flex-col-reverse lg:flex-row items-center gap-12">
+        <div className="flex-1">
+          <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">Veredium Dropshipping Mastery</h2>
+          <p className="mt-4 text-slate-700 max-w-xl">A humanized, realistic course that teaches you how to build, scale and monetize a dropshipping business — the real path to financial independence. No fluff. No empty promises. Just step-by-step mentorship and proven systems.</p>
+
+          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md">
+            <li className="flex items-start gap-3">
+              <div className="w-9 h-9 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center">✓</div>
+              <div>
+                <strong>Practical lessons</strong>
+                <div className="text-sm text-slate-500">Real tests, real data, real results.</div>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="w-9 h-9 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center">★</div>
+              <div>
+                <strong>Humanized mentorship</strong>
+                <div className="text-sm text-slate-500">How to think like a founder, not a marketer.</div>
+              </div>
+            </li>
+          </ul>
+
+          <div className="mt-8 flex gap-4">
+            <a href={BUY_LINK} target="_blank" rel="noreferrer" className="px-6 py-3 bg-amber-500 text-white rounded-md shadow font-semibold">Buy Now — $49 USD</a>
+            <a href="#modules" className="px-6 py-3 border border-slate-200 rounded-md text-slate-700">See Modules</a>
+          </div>
+
+          <p className="mt-4 text-xs text-slate-500">30-day money-back guarantee • Lifetime access • English lessons</p>
+        </div>
+
+        <div className="flex-1 flex justify-center">
+          <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-lg bg-white">
+            <div className="p-6">
+              <img src={LOGO_SRC} alt="Veredium" className="w-28 h-28 mx-auto object-contain" />
+              <h3 className="text-xl font-semibold text-center mt-4">Veredium Dropshipping Mastery</h3>
+              <p className="text-sm text-slate-500 mt-2 text-center">Human-first course for founders ready to build real wealth with dropshipping.</p>
+
+              <div className="mt-6 text-center">
+                <div className="text-3xl font-bold">$49</div>
+                <div className="text-sm text-slate-500">One-time payment (USD)</div>
+                <a href={BUY_LINK} target="_blank" rel="noreferrer" className="mt-4 inline-block px-5 py-2 bg-amber-500 text-white rounded-md font-medium">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Modules */}
+      <section id="modules" className="max-w-6xl mx-auto px-6 py-12">
+        <h3 className="text-2xl font-semibold">Course Modules</h3>
+        <p className="text-slate-600 mt-2 max-w-2xl">A structured, human curriculum that focuses on product-market fit, real ads, fulfillment and scaling — taught like a mentor, not a script.</p>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {[
+            { title: 'Module 1 — Truth & Mindset', desc: 'The honest blueprint: what to expect and how to think.' },
+            { title: 'Module 2 — Product Research', desc: 'Find one winning product and validate fast.' },
+            { title: 'Module 3 — Store & Copy', desc: 'Build a human store that converts.' },
+            { title: 'Module 4 — Ads & Creatives', desc: 'Emotional ads that truly sell.' },
+            { title: 'Module 5 — Fulfillment', desc: 'Reliable suppliers and customer-first service.' },
+            { title: 'Module 6 — Scale', desc: 'Turn a winner into a 6-figure engine.' },
+          ].map((m) => (
+            <article key={m.title} className="bg-white rounded-lg p-5 shadow-sm">
+              <h4 className="font-semibold">{m.title}</h4>
+              <p className="text-sm text-slate-500 mt-2">{m.desc}</p>
+              <a href="#pricing" className="mt-4 inline-block text-amber-600 text-sm">Get access →</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="max-w-4xl mx-auto px-6 py-12">
+        <h3 className="text-2xl font-semibold">Pricing & Access</h3>
+        <p className="text-slate-600 mt-2">One simple plan designed to align incentives: you win when students win.</p>
+
+        <div className="mt-8 grid md:grid-cols-3 gap-6">
+          <div className="md:col-span-2 bg-white rounded-xl shadow p-6">
+            <h4 className="text-xl font-semibold">Full Course — One-Time</h4>
+            <p className="text-slate-500 mt-1">Lifetime access to all modules, templates, and private community.</p>
+
+            <ul className="mt-4 space-y-2 text-sm text-slate-600">
+              <li>• Lifetime access</li>
+              <li>• Monthly live Q&A</li>
+              <li>• Templates & ad examples</li>
+              <li>• Private students community</li>
+            </ul>
+
+            <div className="mt-6 flex items-center gap-6">
+              <div>
+                <div className="text-4xl font-bold">$49</div>
+                <div className="text-sm text-slate-500">One-time (USD)</div>
+              </div>
+
+              <a href={BUY_LINK} target="_blank" rel="noreferrer" className="ml-auto px-5 py-3 bg-amber-500 text-white rounded-md font-semibold">Buy Now</a>
+            </div>
+          </div>
+
+          <aside className="bg-white rounded-xl shadow p-6">
+            <h5 className="font-semibold">Guarantee</h5>
+            <p className="text-sm text-slate-500 mt-2">30-day money-back guarantee. If you don’t see progress after implementation, ask for a refund — no questions.</p>
+
+            <h5 className="font-semibold mt-6">Payment</h5>
+            <p className="text-sm text-slate-500 mt-2">Checkout in USD via Gumroad / PayPal / Stripe.</p>
+          </aside>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="max-w-6xl mx-auto px-6 py-12 bg-gradient-to-b from-white to-amber-50">
+        <h3 className="text-2xl font-semibold">Student Stories</h3>
+        <p className="text-slate-600 mt-2">Real people, real results — focused on progress and learning.</p>
+
+        <div className="mt-6 grid md:grid-cols-3 gap-6">
+          {[
+            { name: 'Maya R.', quote: 'I launched my first store and made $3k in the first month following the course.' },
+            { name: 'Carlos P.', quote: 'The mentorship and ad templates saved me months of trial and error.' },
+            { name: 'Anna S.', quote: 'Finally a course that talks like a human and shows real data.' },
+          ].map((t) => (
+            <blockquote key={t.name} className="bg-white p-5 rounded-lg shadow-sm">
+              <p className="text-slate-700">“{t.quote}”</p>
+              <footer className="mt-4 text-sm text-slate-500">— {t.name}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="max-w-4xl mx-auto px-6 py-12">
+        <h3 className="text-2xl font-semibold">FAQ</h3>
+        <div className="mt-6 space-y-4">
+          <details className="bg-white p-4 rounded-lg shadow-sm">
+            <summary className="font-medium">Can I pay in USD?</summary>
+            <p className="mt-2 text-sm text-slate-500">Yes — checkout supports USD (Gumroad / PayPal / Stripe). Pricing shown is in USD.</p>
+          </details>
+
+          <details className="bg-white p-4 rounded-lg shadow-sm">
+            <summary className="font-medium">Do you offer refunds?</summary>
+            <p className="mt-2 text-sm text-slate-500">Yes — 30-day money-back guarantee. Implement the lessons, and if it doesn't work, ask for a refund.</p>
+          </details>
+
+          <details className="bg-white p-4 rounded-lg shadow-sm">
+            <summary className="font-medium">Is this course in English?</summary>
+            <p className="mt-2 text-sm text-slate-500">Yes — all lessons and resources are in English. You will receive lifetime access.</p>
+          </details>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-200 mt-12">
+        <div className="max-w-6xl mx-auto px-6 py-8 grid md:grid-cols-3 gap-6">
+          <div>
+            <img src={LOGO_SRC} alt="Veredium" className="w-20 h-20 object-contain" />
+            <p className="text-sm text-slate-400 mt-3">Veredium Institute — Humanized education for modern founders.</p>
+          </div>
+
+          <div className="text-sm text-slate-400">
+            <h6 className="font-semibold text-white">Quick Links</h6>
+            <ul className="mt-3 space-y-2">
+              <li><a href="#modules" className="hover:underline">Course</a></li>
+              <li><a href="#pricing" className="hover:underline">Pricing</a></li>
+              <li><a href="#faq" className="hover:underline">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div className="text-sm text-slate-400">
+            <h6 className="font-semibold text-white">Contact</h6>
+            <p className="mt-3">Email: hello@veredium.com</p>
+            <p className="mt-1">Instagram: @veredium</p>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-800/50 mt-6 py-4 text-center text-sm text-slate-500">© {new Date().getFullYear()} Veredium Institute — All rights reserved.</div>
+      </footer>
+    </div>
+  );
+}
